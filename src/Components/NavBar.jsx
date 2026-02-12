@@ -13,6 +13,12 @@ function NavBar() {
       <div className="w-30  border flex items-center justify-center font-bold">
         <NavLink to="post">Post</NavLink>
       </div>
+      <div className="w-30  border flex items-center justify-center font-bold">
+        <NavLink to="login">LOGIN</NavLink>
+      </div>
+      <div className="w-30  border flex items-center justify-center font-bold">
+        <NavLink to="profile">Profile</NavLink>
+      </div>
     </div>
   );
 }
