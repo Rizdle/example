@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
+import { registerValidator } from "../validators/register.validator";
 
 function Register() {
   //////////////รับข้อมูล
@@ -11,6 +12,7 @@ function Register() {
     email: "",
     phone: "",
   });
+  const [error, setError] = useState(null);
 
   //////////////รับข้อมูล สร้าง prev รับข้อมูล
   const hdChange = (evt) => {
@@ -25,6 +27,16 @@ function Register() {
   const navigate = useNavigate();
   const hdSubmit = async (evt) => {
     evt.preventDefault();
+    setError({});
+    ///////////////////////set error เพื่อล้าง
+    const result = registerValidator.safeParse(formData);
+    if (!result.success) {
+      // console.log(result.error.flatten());
+      const { fieldErrors } = result.error.flatten();
+      // console.log(fieldErrors);
+      setError(fieldErrors);
+      return;
+    }
     try {
       const res = await axios.post(
         "https://jsonplaceholder.typicode.com/posts",
@@ -38,6 +50,7 @@ function Register() {
       toast.error("ลงทะเบียนผิดพลาด");
     }
   };
+  console.log("error", error);
 
   return (
     <div className="flex justify-center items-center border p-4 min-h-screen ">
@@ -56,6 +69,9 @@ function Register() {
           className=" border"
           onChange={hdChange}
         />
+        {error?.username && (
+          <p className="text-red-500"> {error?.username[0]} </p>
+        )}
 
         <label htmlFor="">PASSWORD:</label>
         <input
@@ -65,16 +81,19 @@ function Register() {
           className=" border"
           onChange={hdChange}
         />
+        {error?.password && (
+          <p className="text-red-500"> {error?.password[0]} </p>
+        )}
 
         <label htmlFor="">EMAIL:</label>
         <input
-          type="email"
+          type="text"
           name="email"
           value={formData.email}
           className=" border"
           onChange={hdChange}
         />
-
+        {error?.email && <p className="text-red-500"> {error?.email[0]} </p>}
         <label htmlFor="">PHONE:</label>
         <input
           type="text"
@@ -83,6 +102,7 @@ function Register() {
           className=" border"
           onChange={hdChange}
         />
+        {error?.phone && <p className="text-red-500"> {error?.phone[0]} </p>}
         <br />
         <button className="bg-blue-400 cursor-pointer hover:bg-blue-500 rounded-2xl">
           REGISTER
