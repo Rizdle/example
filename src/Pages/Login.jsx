@@ -1,10 +1,17 @@
 import axios from "axios";
 import { useState } from "react";
+import useUserStore from "../stores/userstore";
+import { useNavigate } from "react-router";
+
 function Login() {
   const [formLogin, setFormLogin] = useState({
     username: "",
     password: "",
   });
+
+  const setUser = useUserStore((state) => state.setUser);
+  const setToken = useUserStore((state) => state.setToken);
+  const navigate = useNavigate();
 
   const hdChange = (e) => {
     const { name, value } = e.target;
@@ -15,6 +22,11 @@ function Login() {
     e.preventDefault();
     const res = await axios.post("https://dummyjson.com/auth/login", formLogin);
     console.log(res.data);
+    const { image, lastName, firstName, username, email, accessToken } =
+      res.data;
+    setUser({ image, lastName, firstName, username, email });
+    setToken(accessToken);
+    navigate("/profile");
   };
 
   return (

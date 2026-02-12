@@ -1,13 +1,18 @@
 import React from "react";
+import useUserStore from "../stores/userstore";
 
 function Profile() {
-  const user = {
-    image: "https://dummyjson.com/icon/emilys/128",
-    firstName: "Emilys",
-    lastName: "Johnson",
-    username: "emily",
-    email: "emily.johnson@x.dummyjson.com",
-  };
+  const user = useUserStore((state) => state.user);
+  if (!user) {
+    return <p className="tetx-2xl text-red-600">no user in store</p>;
+  }
+  //   const user = {
+  //     image: "https://dummyjson.com/icon/emilys/128",
+  //     firstName: "Emilys",
+  //     lastName: "Johnson",
+  //     username: "emily",
+  //     email: "emily.johnson@x.dummyjson.com",
+  //   };
 
   return (
     <div className="min-h-screen bg-gray-100 flex items-center justify-center p-4">

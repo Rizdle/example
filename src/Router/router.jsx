@@ -5,6 +5,7 @@ import Post from "../Pages/post";
 import Home from "../Pages/Home";
 import Login from "../Pages/Login";
 import Profile from "../Pages/Profile";
+import TokenProfile from "../Pages/TokenProfile";
 
 const router = createBrowserRouter([
   {
@@ -30,6 +31,10 @@ const router = createBrowserRouter([
       {
         path: "profile",
         element: <Profile />,
+      },
+      {
+        path: "token",
+        element: <TokenProfile />,
       },
     ],
   },
